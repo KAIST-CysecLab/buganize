@@ -630,6 +630,7 @@ def parse_updates_response(raw_text: str) -> IssueUpdatesResult:
         comment_array = _safe_get(update_entry, 2)
         sequence_number = _safe_get(update_entry, 3)
         changes_array = _safe_get(update_entry, 5)
+        attachments = _safe_get(update_entry, 7)
 
         comment = _parse_comment(comment_array, issue_id) if comment_array else None
 
@@ -641,6 +642,7 @@ def parse_updates_response(raw_text: str) -> IssueUpdatesResult:
                 timestamp=_parse_timestamp(timestamp_array),
                 comment=comment,
                 field_changes=_parse_field_changes(changes_array),
+                attachments=attachments,
             )
         )
 

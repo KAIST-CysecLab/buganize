@@ -429,6 +429,7 @@ class IssueUpdate:
     timestamp: datetime | None = None
     comment: Comment | None = None
     field_changes: list[FieldChange] = field(default_factory=list)
+    attachments: list[list[t.Any]] | None = None
 
 
 @dataclass
